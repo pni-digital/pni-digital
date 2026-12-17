@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+    eyebrowStyles,
+    type EyebrowVariants,
+} from "./styles/eyebrow.styles";
+
+type Appearance =
+    | { variant?: "default"; index?: never }
+    | { variant: "numbered"; index: string }
+    | { variant: "accent"; index?: never };
+
+type Props =
+    Omit<HTMLAttributes<"p">, "class"> &
+    EyebrowVariants &
+    Appearance & {
+    class?: string;
+};
+
+const {
+    variant = "default",
+    index,
+    align,
+    class: className,
+    ...attributes
+} = Astro.props;
+---
+
+<p
+    {...attributes}
+    class:list={[
+        eyebrowStyles({ align }),
+        className,
+    ]}
+>
+    {
+        variant === "accent" && (
+                    <span
+                            class="h-0.5 w-6 shrink-0 bg-accent"
+                            aria-hidden="true"
+                    />
+        )
+    }
+
+    {
+        variant === "numbered" && (
+                    <span
+                            class="shrink-0 text-text-primary"
+                            aria-hidden="true"
+                    >
+        {index} /
+      </span>
+        )
+    }
+
+    <span>
+    <slot />
+  </span>
+</p>

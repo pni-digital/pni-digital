@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+@import "./tokens/iconography.css";
 @import "./tokens/layout.css";
 @import "./tokens/motion.css";
 @import "./tokens/primitives.css";
@@ -29,3 +30,5 @@
     --font-heading: "Manrope Variable", var(--font-sans);
     --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 }
+
+@custom-variant any-link (&:any-link);

@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+    actionStyles,
+    type ActionVariants,
+} from "./styles/action.styles";
+
+interface Props
+    extends Omit<HTMLAttributes<"a">, "class" | "href">,
+        ActionVariants {
+    href: string;
+    class?: string;
+}
+
+const {
+    href,
+    variant,
+    size,
+    fullWidth,
+    class: className,
+    ...attributes
+} = Astro.props;
+---
+
+<a
+    {...attributes}
+    href={href}
+    class:list={[
+        actionStyles({ variant, size, fullWidth }),
+        className,
+    ]}
+>
+    <slot name="leading" />
+    <slot />
+    <slot name="trailing" />
+</a>

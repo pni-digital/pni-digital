@@ -8,6 +8,11 @@ import TypographyScale from "../../components/design-system/TypographyScale.astr
 import SpacingScale from "../../components/design-system/SpacingScale.astro";
 import LayoutPreview from "../../components/design-system/LayoutPreview.astro";
 import MotionPreview from "../../components/design-system/MotionPreview.astro";
+import ActionPreview from "../../components/design-system/ActionPreview.astro";
+import IconographyPreview from "../../components/design-system/IconographyPreview.astro";
+import HeadingPreview from "../../components/design-system/HeadingPreview.astro";
+import Eyebrow from "../../components/ui/Eyebrow.astro";
+import Heading from "../../components/ui/Heading.astro";
 ---
 
 <BaseLayout
@@ -123,6 +128,64 @@ import MotionPreview from "../../components/design-system/MotionPreview.astro";
 
                 <div class="mt-12">
                     <MotionPreview />
+                </div>
+            </Container>
+        </Section>
+
+        <Section spacing="sm" id="actions">
+            <Container size="wide">
+                <p class="mb-4 font-mono text-eyebrow uppercase text-text-secondary">
+                    06 / Components
+                </p>
+
+                <h2 class="text-h2">Actions &amp; navigation.</h2>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    Consistent visual language.
+                    Distinct semantic responsibilities.
+                </p>
+
+                <div class="mt-12">
+                    <ActionPreview />
+                </div>
+            </Container>
+        </Section>
+
+        <Section spacing="sm" surface="subtle" id="iconography">
+            <Container size="wide">
+                <p class="mb-4 font-mono text-eyebrow uppercase text-text-secondary">
+                    07 / Iconography
+                </p>
+
+                <h2 class="text-h2">Visual language.</h2>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    Consistent, lightweight and purposeful iconography
+                    supporting clarity and interaction.
+                </p>
+
+                <div class="mt-12">
+                    <IconographyPreview />
+                </div>
+            </Container>
+        </Section>
+
+        <Section spacing="sm" id="headings">
+            <Container size="wide">
+                <Eyebrow variant="numbered" index="08">
+                    Components
+                </Eyebrow>
+
+                <Heading as="h2" class="mt-4">
+                    Headings &amp; labels.
+                </Heading>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    Semantic structure and a consistent visual hierarchy.
+                </p>
+
+                <div class="mt-12">
+                    <HeadingPreview />
                 </div>
             </Container>
         </Section>

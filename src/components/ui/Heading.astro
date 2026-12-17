@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+    headingStyles,
+    type HeadingVariants,
+} from "./styles/heading.styles";
+
+type HeadingLevel = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+interface Props
+    extends Omit<HTMLAttributes<"h1">, "class">,
+        HeadingVariants {
+    as: HeadingLevel;
+    class?: string;
+}
+
+const {
+    as: Tag,
+    size,
+    align,
+    class: className,
+    ...attributes
+} = Astro.props;
+
+const defaultSizes = {
+    h1: "h1",
+    h2: "h2",
+    h3: "h3",
+    h4: "h4",
+    h5: "h4",
+    h6: "h4",
+} as const;
+---
+
+<Tag
+    {...attributes}
+    class:list={[
+        headingStyles({
+            size: size ?? defaultSizes[Tag],
+            align,
+        }),
+        className,
+    ]}
+>
+    <slot />
+</Tag>

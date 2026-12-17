@@ -1,0 +1,88 @@
+---
+import Heading from "../ui/Heading.astro";
+import Eyebrow from "../ui/Eyebrow.astro";
+---
+
+<div class="space-y-12">
+    <div class="space-y-6">
+        <Heading as="h3" size="h4">
+            Heading sizes
+        </Heading>
+
+        <div class="divide-y divide-border-subtle">
+            {
+                (["display", "h1", "h2", "h3", "h4"] as const)
+                    .map((size) => (
+                            <div class="space-y-3 py-6">
+                                <code class="text-caption text-text-secondary">
+                                    size="{size}"
+                                </code>
+
+                                <Heading as="h4" size={size}>
+                                    Engineering with purpose.
+                                </Heading>
+                            </div>
+                    ))
+            }
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <Heading as="h3" size="h4">
+            Eyebrow variants
+        </Heading>
+
+        <div class="divide-y divide-border-subtle">
+            <div class="space-y-3 py-6">
+                <Eyebrow>Professional consultancy</Eyebrow>
+
+                <Heading as="h4" size="h2">
+                    Engineering with purpose.
+                </Heading>
+            </div>
+
+            <div class="space-y-3 py-6">
+                <Eyebrow variant="numbered" index="01">
+                    Software architecture
+                </Eyebrow>
+
+                <Heading as="h4" size="h2">
+                    Technology with vision.
+                </Heading>
+            </div>
+
+            <div class="space-y-3 py-6">
+                <Eyebrow variant="accent">
+                    Selected work
+                </Eyebrow>
+
+                <Heading as="h4" size="h2">
+                    Expertise in practice.
+                </Heading>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <Heading as="h3" size="h4">
+            Alignment
+        </Heading>
+
+        <div class="space-y-8">
+            {
+                (["start", "center", "end"] as const)
+                    .map((align) => (
+                            <div class="space-y-3 border border-border-subtle p-8">
+                                <Eyebrow variant="accent" align={align}>
+                                    {align}
+                                </Eyebrow>
+
+                                <Heading as="h4" size="h2" align={align}>
+                                    Built to evolve.
+                                </Heading>
+                            </div>
+                    ))
+            }
+        </div>
+    </div>
+</div>

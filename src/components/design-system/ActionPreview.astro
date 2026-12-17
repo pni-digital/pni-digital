@@ -1,0 +1,107 @@
+---
+import Button from "../ui/Button.astro";
+import Link from "../ui/Link.astro";
+import {
+    ArrowUpRight,
+    ArrowLeft,
+    Mail,
+} from "@lucide/astro";
+
+const variants = [
+    "primary",
+    "secondary",
+    "ghost",
+] as const;
+
+const sizes = ["sm", "md", "lg"] as const;
+---
+
+<div class="space-y-12">
+    <div>
+        <h3 class="mb-6 text-h4">Variants & states</h3>
+
+        <div class="divide-y divide-border-subtle">
+            {
+                variants.map((variant) => (
+                        <div class="space-y-4 py-6">
+                            <code class="text-caption text-text-secondary">
+                                {variant}
+                            </code>
+
+                            <div class="flex flex-wrap items-center gap-4">
+                                <Button variant={variant}>
+                                    Button
+                                </Button>
+
+                                <Button variant={variant} disabled>
+                                    Disabled
+                                </Button>
+
+                                <Link variant={variant} href="#actions">
+                                    Link
+                                </Link>
+                            </div>
+                        </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <div>
+        <h3 class="mb-6 text-h4">Sizes</h3>
+
+        <div class="flex flex-wrap items-center gap-4">
+            {
+                sizes.map((size) => (
+                        <Button size={size}>{size}</Button>
+                ))
+            }
+        </div>
+    </div>
+
+    <div>
+        <h3 class="mb-6 text-h4">Full width</h3>
+
+        <div class="max-w-sm">
+            <Button fullWidth>Continue</Button>
+        </div>
+    </div>
+    <div>
+        <h3 class="mb-6 text-h4">With icons</h3>
+
+        <div class="flex flex-wrap items-center gap-4">
+            <Link href="#actions">
+                Discover our expertise
+
+                <ArrowUpRight
+                        slot="trailing"
+                        class="size-icon-md shrink-0"
+                        stroke-width="var(--pni-icon-stroke-width)"
+                        aria-hidden="true"
+                />
+            </Link>
+
+            <Link href="#actions" variant="secondary">
+                <ArrowLeft
+                        slot="leading"
+                        class="size-icon-md shrink-0"
+                        stroke-width="var(--pni-icon-stroke-width)"
+                        aria-hidden="true"
+                />
+
+                Back to overview
+            </Link>
+
+            <Button variant="ghost">
+                <Mail
+                        slot="leading"
+                        class="size-icon-md shrink-0"
+                        stroke-width="var(--pni-icon-stroke-width)"
+                        aria-hidden="true"
+                />
+
+                Contact us
+            </Button>
+        </div>
+    </div>
+</div>

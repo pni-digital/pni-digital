@@ -1,0 +1,92 @@
+---
+import {
+    ArrowRight,
+    ArrowUpRight,
+    ArrowLeft,
+    CodeXml,
+    Layers,
+    ShieldCheck,
+    Globe,
+    Mail,
+    Menu,
+    X,
+    Check,
+    ExternalLink,
+    ChevronDown,
+} from "@lucide/astro";
+
+const sizes = [
+    { name: "Small", utility: "size-icon-sm" },
+    { name: "Medium", utility: "size-icon-md" },
+    { name: "Large", utility: "size-icon-lg" },
+    { name: "Extra large", utility: "size-icon-xl" },
+];
+
+const icons = [
+    { name: "ArrowRight", component: ArrowRight },
+    { name: "ArrowUpRight", component: ArrowUpRight },
+    { name: "ArrowLeft", component: ArrowLeft },
+    { name: "CodeXml", component: CodeXml },
+    { name: "Layers", component: Layers },
+    { name: "ShieldCheck", component: ShieldCheck },
+    { name: "Globe", component: Globe },
+    { name: "Mail", component: Mail },
+    { name: "Menu", component: Menu },
+    { name: "X", component: X },
+    { name: "Check", component: Check },
+    { name: "ExternalLink", component: ExternalLink },
+    { name: "ChevronDown", component: ChevronDown },
+];
+---
+
+<div class="space-y-12">
+    <div>
+        <h3 class="mb-6 text-h4">Icon sizes</h3>
+
+        <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {
+                sizes.map(({ name, utility }) => (
+                        <div class="space-y-4">
+                            <div class="flex h-24 items-center justify-center
+                        border border-border-subtle bg-surface">
+                                <ArrowUpRight
+                                        class={utility}
+                                        stroke-width="var(--pni-icon-stroke-width)"
+                                        aria-hidden="true"
+                                />
+                            </div>
+
+                            <p class="font-medium">{name}</p>
+
+                            <code class="text-caption text-text-secondary">
+                                {utility}
+                            </code>
+                        </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <div>
+        <h3 class="mb-6 text-h4">Icon library</h3>
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {
+                icons.map(({ name, component: Icon }) => (
+                        <div class="flex flex-col items-center gap-4
+                      border border-border-subtle bg-surface p-6">
+                            <Icon
+                                    class="size-icon-lg"
+                                    stroke-width="var(--pni-icon-stroke-width)"
+                                    aria-hidden="true"
+                            />
+
+                            <code class="text-caption text-text-secondary">
+                                {name}
+                            </code>
+                        </div>
+                ))
+            }
+        </div>
+    </div>
+</div>
