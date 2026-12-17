@@ -1,0 +1,18 @@
+@theme {
+    /* Content widths */
+    --container-wide: 90rem;
+    --container-content: 75rem;
+    --container-narrow: 50rem;
+    --container-prose: 65ch;
+
+    /* Horizontal page gutters */
+    --spacing-gutter: clamp(1.25rem, 0.333rem + 4.583vw, 4rem);
+
+    /* Vertical section spacing */
+    --spacing-section-sm: clamp(3rem, 2rem + 5vw, 6rem);
+    --spacing-section: clamp(4rem, 2.667rem + 6.667vw, 8rem);
+    --spacing-section-lg: clamp(6rem, 4rem + 10vw, 12rem);
+
+    /* Grid spacing */
+    --spacing-grid-gap: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+}

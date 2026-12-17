@@ -1,0 +1,81 @@
+---
+const durations = [
+    {
+        name: "Fast",
+        token: "--pni-duration-fast",
+        useCase: "Hover and focus feedback",
+    },
+    {
+        name: "Normal",
+        token: "--pni-duration-normal",
+        useCase: "Buttons and links",
+    },
+    {
+        name: "Moderate",
+        token: "--pni-duration-moderate",
+        useCase: "Navigation and menus",
+    },
+    {
+        name: "Slow",
+        token: "--pni-duration-slow",
+        useCase: "Visual transitions",
+    },
+    {
+        name: "Entrance",
+        token: "--pni-duration-entrance",
+        useCase: "Entrance animations",
+    },
+];
+---
+
+<div class="space-y-8">
+    {
+        durations.map(({ name, token, useCase }) => (
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <p class="font-medium">{name}</p>
+
+                        <code class="text-caption text-text-secondary">
+                            {token}
+                        </code>
+                    </div>
+
+                    <button
+                            type="button"
+                            class="motion-track group relative block h-14 w-full
+                 cursor-pointer rounded-sm border
+                 border-border-subtle bg-surface
+                 focus-visible:outline-2
+                 focus-visible:outline-offset-4
+                 focus-visible:outline-brand"
+                            style={`--preview-duration: var(${token})`}
+                            aria-label={`Preview ${name.toLowerCase()} transition`}
+                    >
+          <span
+                  class="motion-object absolute inset-y-2 left-2
+                   aspect-square rounded-sm bg-brand"
+                  aria-hidden="true"
+          />
+                    </button>
+
+                    <p class="text-caption text-text-secondary">
+                        {useCase}
+                    </p>
+                </div>
+        ))
+    }
+</div>
+
+<style>
+    .motion-object {
+        transition:
+                left var(--preview-duration) var(--ease-standard),
+                background-color var(--preview-duration) var(--ease-standard);
+    }
+
+    .motion-track:is(:hover, :focus-visible, :active)
+    .motion-object {
+        left: calc(100% - 3rem);
+        background-color: var(--pni-brand-accent);
+    }
+</style>

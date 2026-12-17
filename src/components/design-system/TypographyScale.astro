@@ -1,0 +1,82 @@
+---
+const typography = [
+    {
+        name: "Display",
+        utility: "text-display",
+        family: "font-heading",
+        sample: "Architecting digital solutions.",
+    },
+    {
+        name: "Heading 1",
+        utility: "text-h1",
+        family: "font-heading",
+        sample: "Technology with vision.",
+    },
+    {
+        name: "Heading 2",
+        utility: "text-h2",
+        family: "font-heading",
+        sample: "Engineering with purpose.",
+    },
+    {
+        name: "Heading 3",
+        utility: "text-h3",
+        family: "font-heading",
+        sample: "Software architecture.",
+    },
+    {
+        name: "Heading 4",
+        utility: "text-h4",
+        family: "font-heading",
+        sample: "Digital continuity.",
+    },
+    {
+        name: "Body large",
+        utility: "text-body-lg",
+        family: "font-sans",
+        sample: "Building sustainable digital solutions for ambitious organisations.",
+    },
+    {
+        name: "Body",
+        utility: "text-body",
+        family: "font-sans",
+        sample: "We combine technical expertise with a long-term vision, creating digital experiences that are reliable, meaningful and built to evolve.",
+    },
+    {
+        name: "Caption",
+        utility: "text-caption",
+        family: "font-sans",
+        sample: "Additional information and contextual details.",
+    },
+    {
+        name: "Eyebrow",
+        utility: "text-eyebrow",
+        family: "font-mono",
+        sample: "01 / PROFESSIONAL CONSULTANCY",
+    },
+];
+---
+
+<div class="divide-y divide-border-subtle">
+    {
+        typography.map(({ name, utility, family, sample }) => (
+                <div class="grid gap-6 py-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
+                    <div class="space-y-2">
+                        <p class="font-medium">{name}</p>
+
+                        <code class="block text-caption text-text-secondary">
+                            {utility}
+                        </code>
+
+                        <code class="block text-caption text-text-secondary">
+                            {family}
+                        </code>
+                    </div>
+
+                    <p class:list={[utility, family, "wrap-break-word"]}>
+                        {sample}
+                    </p>
+                </div>
+        ))
+    }
+</div>

@@ -1,0 +1,13 @@
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --pni-duration-fast: 0ms;
+        --pni-duration-normal: 0ms;
+        --pni-duration-moderate: 0ms;
+        --pni-duration-slow: 0ms;
+        --pni-duration-entrance: 0ms;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}

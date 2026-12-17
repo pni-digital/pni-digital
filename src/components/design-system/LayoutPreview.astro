@@ -1,0 +1,44 @@
+---
+import Container from "../layout/Container.astro";
+
+const containers = [
+    {
+        size: "wide",
+        name: "Wide",
+        token: "--container-wide",
+    },
+    {
+        size: "content",
+        name: "Content",
+        token: "--container-content",
+    },
+    {
+        size: "narrow",
+        name: "Narrow",
+        token: "--container-narrow",
+    },
+    {
+        size: "prose",
+        name: "Prose",
+        token: "--container-prose",
+    },
+] as const;
+---
+
+<div class="space-y-8">
+    {
+        containers.map(({ size, name, token }) => (
+                <div class="border-y border-border-subtle bg-surface-subtle">
+                    <Container size={size}>
+                        <div class="border-x border-dashed border-brand bg-accent/15 py-8 text-center">
+                            <p class="font-medium">{name}</p>
+
+                            <code class="text-caption text-text-secondary">
+                                {token}
+                            </code>
+                        </div>
+                    </Container>
+                </div>
+        ))
+    }
+</div>

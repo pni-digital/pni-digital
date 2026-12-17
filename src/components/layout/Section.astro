@@ -1,0 +1,35 @@
+---
+interface Props {
+	spacing?: 'none' | 'sm' | 'default' | 'lg';
+    surface?: 'default' | 'subtle';
+    id?: string;
+    class?: string;
+}
+
+const {
+    spacing = "default",
+    surface = "default",
+    id,
+    class: className
+} = Astro.props;
+
+const spacings = {
+    none: "py-0",
+    sm: "py-section-sm",
+    default: "py-section-default",
+    lg: "py-section-lg"
+} as const;
+
+const surfaces = { default: "bg-surface-default", subtle: "bg-surface-subtle" } as const;
+---
+
+<section
+    id={id}
+    class:list={[
+        spacings[spacing],
+        surfaces[surface],
+        className
+    ]}
+>
+    <slot />
+</section>

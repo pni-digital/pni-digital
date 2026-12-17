@@ -1,0 +1,39 @@
+@theme {
+    --text-display: clamp(3rem, 2.167rem + 4.167vw, 5.5rem);
+    --text-display--line-height: 1.05;
+    --text-display--letter-spacing: -0.045em;
+    --text-display--font-weight: 700;
+
+    --text-h1: clamp(2.25rem, 1.667rem + 2.917vw, 4rem);
+    --text-h1--line-height: 1.1;
+    --text-h1--letter-spacing: -0.035em;
+    --text-h1--font-weight: 700;
+
+    --text-h2: clamp(1.75rem, 1.333rem + 2.083vw, 3rem);
+    --text-h2--line-height: 1.15;
+    --text-h2--letter-spacing: -0.025em;
+    --text-h2--font-weight: 700;
+
+    --text-h3: clamp(1.375rem, 1.167rem + 1.042vw, 2rem);
+    --text-h3--line-height: 1.25;
+    --text-h3--letter-spacing: -0.02em;
+    --text-h3--font-weight: 600;
+
+    --text-h4: clamp(1.125rem, 1rem + 0.625vw, 1.5rem);
+    --text-h4--line-height: 1.35;
+    --text-h4--font-weight: 600;
+
+    --text-body-lg: clamp(1.125rem, 1.042rem + 0.417vw, 1.375rem);
+    --text-body-lg--line-height: 1.65;
+
+    --text-body: clamp(1rem, 0.958rem + 0.208vw, 1.125rem);
+    --text-body--line-height: 1.6;
+
+    --text-caption: 0.875rem;
+    --text-caption--line-height: 1.5;
+
+    --text-eyebrow: 0.75rem;
+    --text-eyebrow--line-height: 1.5;
+    --text-eyebrow--letter-spacing: 0.12em;
+    --text-eyebrow--font-weight: 500;
+}

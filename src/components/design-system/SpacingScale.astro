@@ -1,0 +1,98 @@
+---
+const spacing = [
+    { name: "4", utility: "w-1" },
+    { name: "8", utility: "w-2" },
+    { name: "12", utility: "w-3" },
+    { name: "16", utility: "w-4" },
+    { name: "24", utility: "w-6" },
+    { name: "32", utility: "w-8" },
+    { name: "48", utility: "w-12" },
+    { name: "64", utility: "w-16" },
+    { name: "96", utility: "w-24" },
+    { name: "128", utility: "w-32" },
+];
+
+const fluidSpacing = [
+    {
+        name: "Page gutter",
+        token: "--spacing-gutter",
+        utility: "w-gutter",
+    },
+    {
+        name: "Grid gap",
+        token: "--spacing-grid-gap",
+        utility: "w-grid-gap",
+    },
+    {
+        name: "Section small",
+        token: "--spacing-section-sm",
+        utility: "w-section-sm",
+    },
+    {
+        name: "Section default",
+        token: "--spacing-section",
+        utility: "w-section",
+    },
+    {
+        name: "Section large",
+        token: "--spacing-section-lg",
+        utility: "w-section-lg",
+    },
+];
+---
+
+<div class="space-y-12">
+    <div>
+        <h3 class="mb-6 text-h4">Base spacing</h3>
+
+        <div class="divide-y divide-border-subtle">
+            {
+                spacing.map(({ name, utility }) => (
+                        <div class="flex items-center gap-6 py-3">
+                            <code class="w-16 shrink-0 text-caption">
+                                {name}px
+                            </code>
+
+                            <div
+                                    class:list={[
+                                        "h-6 bg-accent",
+                                        utility,
+                                    ]}
+                                    aria-hidden="true"
+                            />
+
+                            <code class="text-caption text-text-secondary">
+                                {utility}
+                            </code>
+                        </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <div>
+        <h3 class="mb-6 text-h4">Fluid spacing</h3>
+
+        <div class="divide-y divide-border-subtle">
+            {
+                fluidSpacing.map(({ name, token, utility }) => (
+                        <div class="space-y-3 py-5">
+                            <p class="font-medium">{name}</p>
+
+                            <div
+                                    class:list={[
+                                        "h-8 bg-accent",
+                                        utility,
+                                    ]}
+                                    aria-hidden="true"
+                            />
+
+                            <code class="block text-caption text-text-secondary">
+                                {token}
+                            </code>
+                        </div>
+                ))
+            }
+        </div>
+    </div>
+</div>

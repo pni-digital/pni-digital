@@ -1,5 +1,30 @@
-// @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig } from "astro/config";
+import tailwindcss from "@tailwindcss/vite";
 
-// https://astro.build/config
-export default defineConfig({});
+function designSystemDevRoute() {
+  return {
+    name: "pni-design-system",
+    hooks: {
+      "astro:config:setup": ({ command, injectRoute }) => {
+        if (command !== "dev") {
+          return;
+        }
+
+        injectRoute({
+          pattern: "/design-system",
+          entrypoint: "./src/dev/pages/design-system.astro",
+        });
+      },
+    },
+  };
+}
+
+export default defineConfig({
+  integrations: [
+    designSystemDevRoute(),
+  ],
+
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

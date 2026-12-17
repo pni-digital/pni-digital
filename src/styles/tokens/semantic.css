@@ -1,0 +1,12 @@
+:root {
+    --pni-brand-primary: var(--pni-navy-900);
+    --pni-brand-accent: var(--pni-blue-400);
+
+    --pni-text-primary: var(--pni-navy-900);
+    --pni-text-secondary: var(--pni-neutral-600);
+
+    --pni-surface-default: var(--pni-white);
+    --pni-surface-subtle: var(--pni-neutral-50);
+
+    --pni-border-subtle: var(--pni-neutral-200);
+}

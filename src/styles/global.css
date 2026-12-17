@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@import "./tokens/layout.css";
+@import "./tokens/motion.css";
+@import "./tokens/primitives.css";
+@import "./tokens/semantic.css";
+@import "./tokens/typography.css";
+
+@import "./base/fonts.css";
+@import "./base/motion.css";
+@import "./base/typography.css";
+
+
+@theme inline {
+    --color-brand: var(--pni-brand-primary);
+    --color-accent: var(--pni-brand-accent);
+
+    --color-text-primary: var(--pni-text-primary);
+    --color-text-secondary: var(--pni-text-secondary);
+
+    --color-surface: var(--pni-surface-default);
+    --color-surface-subtle: var(--pni-surface-subtle);
+
+    --color-border-subtle: var(--pni-border-subtle);
+}
+
+@theme {
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Manrope Variable", var(--font-sans);
+    --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}

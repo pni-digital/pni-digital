@@ -1,0 +1,130 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Container from "../../components/layout/Container.astro";
+import Section from "../../components/layout/Section.astro";
+
+import ColorPalette from "../../components/design-system/ColorPalette.astro";
+import TypographyScale from "../../components/design-system/TypographyScale.astro";
+import SpacingScale from "../../components/design-system/SpacingScale.astro";
+import LayoutPreview from "../../components/design-system/LayoutPreview.astro";
+import MotionPreview from "../../components/design-system/MotionPreview.astro";
+---
+
+<BaseLayout
+        title="Design System | PNI-Digital"
+        lang="en"
+        noindex
+>
+    <main>
+        <Section spacing="sm">
+            <Container size="wide">
+                <p class="font-mono text-eyebrow uppercase text-text-secondary">
+                    PNI-Digital / Internal documentation / v0.1
+                </p>
+
+                <h1 class="mt-6 text-display">
+                    Design foundations.
+                </h1>
+
+                <p class="mt-6 max-w-prose text-body-lg text-text-secondary">
+                    The visual language behind PNI-Digital.
+                </p>
+            </Container>
+        </Section>
+
+        <Section spacing="sm" surface="subtle">
+            <Container size="wide">
+                <p class="mb-4 font-mono text-eyebrow uppercase text-text-secondary">
+                    01 / Colors
+                </p>
+
+                <h2 class="text-h2">Color palette.</h2>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    Semantic color tokens define the visual language
+                    of PNI-Digital.
+                </p>
+
+                <div class="mt-12">
+                    <ColorPalette />
+                </div>
+            </Container>
+        </Section>
+
+        <Section spacing="sm">
+            <Container size="wide">
+                <p class="mb-4 font-mono text-eyebrow uppercase text-text-secondary">
+                    02 / Typography
+                </p>
+
+                <h2 class="text-h2">Typography scale.</h2>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    A fluid typographic hierarchy combining clarity,
+                    character and technical precision.
+                </p>
+
+                <div class="mt-12">
+                    <TypographyScale />
+                </div>
+            </Container>
+        </Section>
+
+        <Section spacing="sm" surface="subtle">
+            <Container size="wide">
+                <p class="mb-4 font-mono text-eyebrow uppercase text-text-secondary">
+                    03 / Spacing
+                </p>
+
+                <h2 class="text-h2">Space &amp; rhythm.</h2>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    A consistent spacing system creating balance,
+                    clarity and visual rhythm.
+                </p>
+
+                <div class="mt-12">
+                    <SpacingScale />
+                </div>
+            </Container>
+        </Section>
+
+        <Section spacing="sm">
+            <Container size="wide">
+                <p class="mb-4 font-mono text-eyebrow uppercase text-text-secondary">
+                    04 / Layout
+                </p>
+
+                <h2 class="text-h2">Structure &amp; composition.</h2>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    Responsive containers establish a consistent
+                    architectural framework across all pages.
+                </p>
+            </Container>
+
+            <div class="mt-12">
+                <LayoutPreview />
+            </div>
+        </Section>
+
+        <Section spacing="sm" surface="subtle">
+            <Container size="wide">
+                <p class="mb-4 font-mono text-eyebrow uppercase text-text-secondary">
+                    05 / Motion
+                </p>
+
+                <h2 class="text-h2">Motion &amp; timing.</h2>
+
+                <p class="mt-4 max-w-prose text-text-secondary">
+                    Purposeful movement supporting interaction,
+                    clarity and accessibility.
+                </p>
+
+                <div class="mt-12">
+                    <MotionPreview />
+                </div>
+            </Container>
+        </Section>
+    </main>
+</BaseLayout>
