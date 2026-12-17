@@ -1,0 +1,110 @@
+---
+import { Menu, X, ArrowUpRight } from "@lucide/astro";
+
+import Link from "../ui/Link.astro";
+import { mainNavigation } from "./navigation.config";
+
+import type { Locale } from "../../i18n/config";
+import {
+    getRouteUrl,
+    type RouteId,
+} from "../../i18n/routes";
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+    lang: Locale;
+    route: RouteId;
+}
+
+const { lang, route } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<div class="relative lg:hidden">
+    <details class="group">
+        <summary
+                class="flex min-h-14 w-fit cursor-pointer
+             list-none items-center gap-3
+             font-medium text-brand
+             focus-visible:outline-2
+             focus-visible:outline-offset-4
+             focus-visible:outline-brand"
+        >
+            <Menu
+                    class="size-icon-lg group-open:hidden"
+                    stroke-width="var(--pni-icon-stroke-width)"
+                    aria-hidden="true"
+            />
+
+            <X
+                    class="hidden size-icon-lg group-open:block"
+                    stroke-width="var(--pni-icon-stroke-width)"
+                    aria-hidden="true"
+            />
+
+            <span>Menu</span>
+        </summary>
+
+        <nav aria-label={t.accessibility.mainNavigation}>
+            <ul class="divide-y divide-border-subtle pt-2 pb-4">
+                {
+                    mainNavigation.map((item) => {
+                        const isActive = item === route;
+
+                        return (
+                                <li>
+                                    <a
+                                            href={getRouteUrl(item, lang)}
+                                            aria-current={isActive ? "page" : undefined}
+                                            class:list={[
+                                                "flex items-center justify-between",
+                                                "gap-4 py-4",
+                                                "focus-visible:outline-2",
+                                                "focus-visible:outline-brand",
+                                                isActive
+                                                    ? "font-semibold text-brand"
+                                                    : "text-text-secondary hover:text-brand",
+                                            ]}
+                                    >
+                                        {t.navigation[item]}
+
+                                        <ArrowUpRight
+                                                class:list={[
+                                                    "size-icon-sm shrink-0",
+                                                    isActive && "text-accent",
+                                                ]}
+                                                stroke-width="var(--pni-icon-stroke-width)"
+                                                aria-hidden="true"
+                                        />
+                                    </a>
+                                </li>
+                        );
+                    })
+                }
+            </ul>
+        </nav>
+    </details>
+
+    <div class="absolute top-1.5 right-0">
+        <Link
+                href={getRouteUrl("contact", lang)}
+                size="sm"
+                aria-current={route === "contact" ? "page" : undefined}
+        >
+            {t.navigation.contact}
+
+            <ArrowUpRight
+                    slot="trailing"
+                    class="size-icon-sm shrink-0"
+                    stroke-width="var(--pni-icon-stroke-width)"
+                    aria-hidden="true"
+            />
+        </Link>
+    </div>
+</div>
+
+<style>
+    summary::-webkit-details-marker {
+        display: none;
+    }
+</style>

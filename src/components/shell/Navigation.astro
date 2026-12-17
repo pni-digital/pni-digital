@@ -1,0 +1,83 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+
+import Link from "../ui/Link.astro";
+import { mainNavigation } from "./navigation.config";
+
+import type { Locale } from "../../i18n/config";
+import {
+    getRouteUrl,
+    type RouteId,
+} from "../../i18n/routes";
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+    lang: Locale;
+    route: RouteId;
+}
+
+const { lang, route } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<nav
+        aria-label={t.accessibility.mainNavigation}
+        class="hidden items-center justify-between gap-6 lg:flex"
+>
+    <ul class="flex items-center gap-6 xl:gap-10">
+        {
+            mainNavigation.map((item) => {
+                const isActive = item === route;
+
+                return (
+                        <li>
+                            <a
+                                    href={getRouteUrl(item, lang)}
+                                    aria-current={isActive ? "page" : undefined}
+                                    class:list={[
+                                        "relative inline-flex min-h-14 items-center",
+                                        "whitespace-nowrap text-body",
+                                        "transition-colors",
+                                        "duration-(--pni-duration-fast)",
+                                        "ease-standard",
+                                        "focus-visible:outline-2",
+                                        "focus-visible:outline-offset-4",
+                                        "focus-visible:outline-brand",
+                                        "after:absolute after:inset-x-0",
+                                        "after:bottom-2 after:h-0.5",
+                                        "after:bg-accent",
+                                        "after:transition-transform",
+                                        "after:duration-(--pni-duration-normal)",
+                                        "after:origin-left after:ease-standard",
+                                        isActive
+                                            ? "font-semibold text-brand after:scale-x-100"
+                                            : [
+                                                "text-text-secondary hover:text-brand",
+                                                "after:scale-x-0 hover:after:scale-x-100",
+                                            ],
+                                    ]}
+                            >
+                                {t.navigation[item]}
+                            </a>
+                        </li>
+                );
+            })
+        }
+    </ul>
+
+    <Link
+            href={getRouteUrl("contact", lang)}
+            size="md"
+            aria-current={route === "contact" ? "page" : undefined}
+            class="shrink-0"
+    >
+        {t.navigation.contact}
+
+        <ArrowUpRight
+                slot="trailing"
+                class="size-icon-md shrink-0"
+                stroke-width="var(--pni-icon-stroke-width)"
+                aria-hidden="true"
+        />
+    </Link>
+</nav>

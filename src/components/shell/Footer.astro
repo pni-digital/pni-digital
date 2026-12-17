@@ -1,0 +1,144 @@
+---
+import Container from "../layout/Container.astro";
+import Brand from "./Brand.astro";
+
+import { company } from "../../config/company";
+import { mainNavigation } from "./navigation.config";
+
+import {
+    locales,
+    localeLabels,
+    type Locale,
+} from "../../i18n/config";
+
+import {
+    getRouteUrl,
+    type RouteId,
+} from "../../i18n/routes";
+
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+    lang: Locale;
+    route: RouteId;
+}
+
+const { lang, route } = Astro.props;
+const t = getTranslations(lang);
+
+const year = new Date().getFullYear();
+
+const footerNavigation = mainNavigation.filter(
+    (item) => item !== "home",
+);
+
+const linkClasses = [
+    "text-caption text-text-secondary",
+    "transition-colors hover:text-brand",
+    "duration-(--pni-duration-fast)",
+    "ease-standard",
+    "focus-visible:outline-2",
+    "focus-visible:outline-offset-4",
+    "focus-visible:outline-brand",
+];
+---
+
+<footer class="border-t border-border-subtle bg-surface-subtle">
+    <Container size="wide">
+        <div
+                class="grid gap-grid-gap py-section-sm
+             sm:grid-cols-2
+             lg:grid-cols-[2fr_1fr_1fr_1fr]"
+        >
+            <!-- Brand -->
+            <div class="space-y-6">
+                <Brand lang={lang} />
+
+                <p class="max-w-sm text-caption text-text-secondary">
+                    {t.footer.description}
+                </p>
+            </div>
+
+            <!-- Expertise -->
+            <nav aria-label={t.footer.expertise}>
+                <p class="mb-5 font-semibold">
+                    {t.footer.expertise}
+                </p>
+
+                <ul class="space-y-3">
+                    {
+                        footerNavigation.map((item) => (
+                                <li>
+                                    <a
+                                            href={getRouteUrl(item, lang)}
+                                            class:list={linkClasses}
+                                            aria-current={route === item ? "page" : undefined}
+                                    >
+                                        {t.navigation[item]}
+                                    </a>
+                                </li>
+                        ))
+                    }
+                </ul>
+            </nav>
+
+            <!-- Contact -->
+            <div>
+                <p class="mb-5 font-semibold">
+                    {t.footer.contact}
+                </p>
+
+                <a
+                        href={`mailto:${company.email}`}
+                        class:list={[linkClasses, "wrap-break-word"]}
+                >
+                    {company.email}
+                </a>
+            </div>
+
+            <!-- Languages -->
+            <nav aria-label={t.accessibility.changeLanguage}>
+                <p class="mb-5 font-semibold">
+                    {t.footer.language}
+                </p>
+
+                <ul class="space-y-3">
+                    {
+                        locales.map((locale) => (
+                                <li>
+                                    <a
+                                            href={getRouteUrl(route, locale)}
+                                            lang={locale}
+                                            hreflang={locale}
+                                            aria-current={locale === lang ? "page" : undefined}
+                                            class:list={[
+                                                linkClasses,
+                                                locale === lang && "font-semibold text-brand",
+                                            ]}
+                                    >
+                                        {localeLabels[locale]}
+                                    </a>
+                                </li>
+                        ))
+                    }
+                </ul>
+            </nav>
+        </div>
+    </Container>
+
+    <!-- Bottom bar -->
+    <div class="border-t border-border-subtle">
+        <Container size="wide">
+            <div
+                    class="flex flex-wrap items-center
+               justify-between gap-4 py-6
+               text-caption text-text-secondary"
+            >
+                <p>
+                    &copy; {year} {company.name}.
+                    {t.footer.rights}
+                </p>
+            </div>
+        </Container>
+    </div>
+</footer>

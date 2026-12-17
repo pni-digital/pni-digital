@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import logo from "../../assets/branding/logo-horizontal.svg";
+
+import type { Locale } from "../../i18n/config";
+import { getRouteUrl } from "../../i18n/routes";
+
+interface Props {
+    lang: Locale;
+    class?: string;
+}
+
+const {
+    lang,
+    class: className,
+} = Astro.props;
+---
+
+<a
+        href={getRouteUrl("home", lang)}
+        class:list={[
+            "inline-flex min-w-0 items-center",
+            "focus-visible:outline-2",
+            "focus-visible:outline-offset-4",
+            "focus-visible:outline-brand",
+            className,
+        ]}
+>
+    <Image
+            src={logo}
+            alt="PNI-Digital — Architecting Digital Solutions"
+            class="h-auto w-60 max-w-full sm:w-80 lg:w-95 xl:w-105"
+            loading="eager"
+    />
+</a>

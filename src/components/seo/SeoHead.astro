@@ -1,0 +1,104 @@
+---
+import type { Locale } from "../../i18n/config";
+import type { SeoMetadata } from "../../seo/types";
+
+import {
+    seoConfig,
+    openGraphLocales,
+} from "../../seo/config";
+
+interface Props {
+    metadata: SeoMetadata;
+    lang: Locale;
+}
+
+const { metadata, lang } = Astro.props;
+
+const {
+    title,
+    description,
+    canonical,
+    alternates = [],
+    image,
+    type = "website",
+    noindex = false,
+} = metadata;
+---
+
+<title>{title}</title>
+
+{description && (
+<meta name="description" content={description} />
+    )}
+
+{noindex && (
+<meta name="robots" content="noindex, nofollow" />
+    )}
+
+{canonical && (
+<link rel="canonical" href={canonical} />
+    )}
+
+{
+    !noindex && alternates.map(({ hreflang, href }) => (
+    <link
+            rel="alternate"
+            hreflang={hreflang}
+            href={href}
+    />
+        ))
+    }
+
+<!-- Open Graph -->
+
+<meta property="og:title" content={title} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={seoConfig.siteName} />
+<meta property="og:locale" content={openGraphLocales[lang]} />
+
+{description && (
+<meta property="og:description" content={description} />
+    )}
+
+{canonical && (
+<meta property="og:url" content={canonical} />
+    )}
+
+{image && (
+<>
+    <meta property="og:image" content={image.url} />
+
+    {image.alt && (
+            <meta property="og:image:alt" content={image.alt} />
+    )}
+
+    {image.width && (
+            <meta property="og:image:width" content={String(image.width)} />
+    )}
+
+    {image.height && (
+            <meta property="og:image:height" content={String(image.height)} />
+    )}
+</>
+    )}
+
+<!-- Social sharing -->
+
+<meta
+        name="twitter:card"
+        content={image ? seoConfig.twitterCard : "summary"}
+/>
+
+<meta name="twitter:title" content={title} />
+
+{description && (
+<meta name="twitter:description" content={description} />
+    )}
+
+{image && (
+<meta name="twitter:image" content={image.url} />
+    )}
+
+{image?.alt && (
+<meta name="twitter:image:alt" content={image.alt} />
+    )}

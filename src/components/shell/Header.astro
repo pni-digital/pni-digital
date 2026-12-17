@@ -1,0 +1,45 @@
+---
+import Container from "../layout/Container.astro";
+import Brand from "./Brand.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+
+import type { Locale } from "../../i18n/config";
+import type { RouteId } from "../../i18n/routes";
+import Navigation from "./Navigation.astro";
+import MobileNavigation from "./MobileNavigation.astro";
+
+interface Props {
+    lang: Locale;
+    route: RouteId;
+}
+
+const { lang, route } = Astro.props;
+---
+
+<header class="border-b border-border-subtle bg-surface">
+    <!-- Brand row -->
+    <div class="border-b border-border-subtle">
+        <Container size="wide">
+            <div
+                    class="flex flex-wrap items-center justify-between
+               gap-4 py-5 lg:py-7"
+            >
+                <Brand lang={lang} />
+
+                <LanguageSwitcher
+                        lang={lang}
+                        route={route}
+                />
+            </div>
+        </Container>
+    </div>
+
+    <!-- Navigation row -->
+    <Container size="wide">
+        <div class="py-2">
+            <Navigation lang={lang} route={route} />
+
+            <MobileNavigation lang={lang} route={route} />
+        </div>
+    </Container>
+</header>

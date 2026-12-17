@@ -1,41 +1,69 @@
 ---
 import "../styles/global.css";
 
+import SeoHead from "../components/seo/SeoHead.astro";
+
+import {
+    defaultLocale,
+    type Locale,
+} from "../i18n/config";
+
+import type { SeoMetadata } from "../seo/types";
+
 interface Props {
-    title: string;
-    description?: string;
-    lang?: "nl" | "fr" | "en";
-    noindex?: boolean;
+    metadata: SeoMetadata;
+    lang?: Locale;
 }
 
 const {
-    title,
-    description,
-    lang = "nl",
-    noindex = false,
+    metadata,
+    lang = defaultLocale,
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={lang}>
 <head>
+    <link
+            rel="icon"
+            href="/branding/favicon.ico"
+            sizes="any"
+    />
+
+    <link
+            rel="icon"
+            type="image/png"
+            sizes="16x16"
+            href="/branding/favicon-16x16.png"
+    />
+
+    <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="/branding/favicon-32x32.png"
+    />
+
+    <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/branding/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="/branding/site.webmanifest" />
+
+    <meta name="theme-color" content="#fefefe" />
+    <meta name="color-scheme" content="light" />
     <meta charset="UTF-8" />
+
     <meta
             name="viewport"
             content="width=device-width, initial-scale=1"
     />
 
-    <title>{title}</title>
-
-    {description && (
-            <meta name="description" content={description} />
-    )}
-
-    {noindex && (
-            <meta name="robots" content="noindex, nofollow" />
-    )}
+    <SeoHead metadata={metadata} lang={lang} />
 
     <slot name="head" />
+
 </head>
 
 <body>

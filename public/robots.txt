@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pni-digital.be/sitemap-index.xml

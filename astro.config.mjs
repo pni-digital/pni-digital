@@ -1,6 +1,8 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
+import sitemap from "@astrojs/sitemap";
+
 function designSystemDevRoute() {
   return {
     name: "pni-design-system",
@@ -20,11 +22,20 @@ function designSystemDevRoute() {
 }
 
 export default defineConfig({
-  integrations: [
-    designSystemDevRoute(),
-  ],
+  site: "https://pni-digital.be",
+  trailingSlash: "always",
+  i18n: {
+    defaultLocale: "nl",
+    locales: ["nl", "fr", "en"],
+    routing: {
+      prefixDefaultLocale: true,
+      redirectToDefaultLocale: true,
+    },
+  },
+  integrations: [designSystemDevRoute(), sitemap()],
 
   vite: {
     plugins: [tailwindcss()],
   },
+
 });

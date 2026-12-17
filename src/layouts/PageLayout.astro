@@ -1,0 +1,90 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+import type { Locale } from "../i18n/config";
+import type { RouteId } from "../i18n/routes";
+import { getTranslations } from "../i18n/translations";
+import Header from "../components/shell/Header.astro";
+import Footer from "../components/shell/Footer.astro";
+import type {SeoImage} from "../seo/types.ts";
+import {createPageMetadata} from "../seo/metadata.ts";
+import {createStructuredData} from "../seo/structured-data.ts";
+import JsonLd from "../components/seo/JsonLd.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+    lang: Locale;
+    route: RouteId;
+    noindex?: boolean;
+    image?: SeoImage;
+    availableLocales?: readonly Locale[];
+}
+
+const {
+    title,
+    description,
+    lang,
+    route,
+    noindex = false,
+    image,
+    availableLocales,
+} = Astro.props;
+
+if (!Astro.site) {
+    throw new Error("Missing Astro site configuration.");
+}
+
+const metadata = createPageMetadata({
+    title,
+    description,
+    lang,
+    route,
+    site: Astro.site,
+    image,
+    availableLocales,
+    noindex,
+});
+
+const structuredData = metadata.noindex
+    ? undefined
+    : createStructuredData({
+        site: Astro.site,
+        lang,
+        metadata,
+    });
+
+const t = getTranslations(lang);
+---
+
+<BaseLayout metadata={metadata} lang={lang}>
+    <Fragment slot="head">
+        {structuredData && (
+                <JsonLd data={structuredData} />
+        )}
+
+        <slot name="head" />
+    </Fragment>
+    <Header lang={lang} route={route} />
+
+    <a
+            href="#main-content"
+            class="sr-only focus:not-sr-only
+           focus:fixed focus:top-4 focus:left-4
+           focus:z-50 focus:rounded-sm
+           focus:bg-brand focus:px-6 focus:py-3
+           focus:text-white"
+    >
+        {t.accessibility.skipToContent}
+    </a>
+
+    <div class="flex min-h-dvh flex-col">
+        <!-- Header -->
+
+        <main id="main-content" class="flex-1" tabindex="-1">
+            <slot />
+        </main>
+
+        <Footer lang={lang} route={route} />
+    </div>
+</BaseLayout>

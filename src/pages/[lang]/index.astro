@@ -1,0 +1,45 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import PageLayout from "../../layouts/PageLayout.astro";
+import Container from "../../components/layout/Container.astro";
+import Section from "../../components/layout/Section.astro";
+import Heading from "../../components/ui/Heading.astro";
+
+import { locales, isLocale } from "../../i18n/config";
+import { getTranslations } from "../../i18n/translations";
+
+export const getStaticPaths = (() => {
+	return locales.map((lang) => ({
+		params: { lang },
+	}));
+}) satisfies GetStaticPaths;
+
+const { lang } = Astro.params;
+
+if (!isLocale(lang)) {
+	throw new Error(`Unsupported locale: ${lang}`);
+}
+
+const t = getTranslations(lang);
+---
+
+<PageLayout
+	title="Softwarearchitectuur & digitale oplossingen"
+	description="PNI-Digital biedt senior softwareconsultancy, softwarearchitectuur en duurzame digitale oplossingen."
+	lang={lang}
+	route="home"
+>
+
+	<Section>
+		<Container size="wide">
+			<Heading as="h1" size="display">
+				Architecting digital solutions.
+			</Heading>
+
+			<p class="mt-6 text-body-lg">
+				{t.actions.discoverExpertise}
+			</p>
+		</Container>
+	</Section>
+</PageLayout>

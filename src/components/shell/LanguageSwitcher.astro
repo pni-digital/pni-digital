@@ -1,0 +1,61 @@
+---
+import {
+    locales,
+    localeLabels,
+    localeShortLabels,
+    type Locale,
+} from "../../i18n/config";
+
+import {
+    getRouteUrl,
+    type RouteId,
+} from "../../i18n/routes";
+
+import { getTranslations } from "../../i18n/translations";
+
+interface Props {
+    lang: Locale;
+    route: RouteId;
+}
+
+const { lang, route } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<nav aria-label={t.accessibility.changeLanguage}>
+    <ul class="flex items-center gap-4">
+        {
+            locales.map((locale) => {
+                const isActive = locale === lang;
+
+                return (
+                        <li>
+                            <a
+                                    href={getRouteUrl(route, locale)}
+                                    lang={locale}
+                                    hreflang={locale}
+                                    aria-label={localeLabels[locale]}
+                                    aria-current={isActive ? "page" : undefined}
+                                    class:list={[
+                                        "inline-flex min-h-11 items-center",
+                                        "border-b-2 px-1",
+                                        "text-caption",
+                                        "transition-colors",
+                                        "duration-(--pni-duration-fast)",
+                                        "ease-standard",
+                                        "focus-visible:outline-2",
+                                        "focus-visible:outline-offset-4",
+                                        "focus-visible:outline-brand",
+                                        isActive
+                                            ? "border-accent font-semibold text-brand"
+                                            : "border-transparent text-text-secondary hover:text-brand",
+                                    ]}
+                            >
+                                {localeShortLabels[locale]}
+                            </a>
+                        </li>
+                );
+            })
+        }
+    </ul>
+</nav>
